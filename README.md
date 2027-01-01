@@ -28,7 +28,8 @@ differ registers rules, and one whose answers are the same registers none. Askin
   one made through `base-player`'s `addPlayer` with `base-civilization-barbarian`'s `Barbarian` and `Attila`, which
   are registered just for that and taken out again. `heldOff` names `Added` rules switched off while it is added (the
   rule that gives a new player its starting advances, say) and switched back on after, if they were on. Its
-  government is a new `government`. A player added while a turn's players are queued joins the end of the queue.
+  government is a new `government`, which a rule set without governments leaves out. A player added while a turn's
+  players are queued joins the end of the queue.
 - `lib/spawnUnits`: `spawnUnits(player, tile, types, ruleRegistry, transport?)`, one unit of each type in order,
   stowed aboard `transport` when given (inactive until landed; one it has no room for is removed again), and
   `createUnit`.

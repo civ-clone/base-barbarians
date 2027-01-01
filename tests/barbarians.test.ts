@@ -159,6 +159,15 @@ describe('barbarianPlayer', (): void => {
     expect(game.players.length).equal(1);
   });
 
+  it('asks for no government where the rules have none', async (): Promise<void> => {
+    const game = new Game(),
+      world = await generateWorld(undefined, game.rules),
+      player = barbarianPlayer(game, world);
+
+    expect(isBarbarian(player)).true;
+    expect(game.playerGovernments.length).equal(0);
+  });
+
   it('leaves a rule that was already off off, and without heldOff holds nothing off', async (): Promise<void> => {
     const { advanced, game, world } = await setUp();
 
