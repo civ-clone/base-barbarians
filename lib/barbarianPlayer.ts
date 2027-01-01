@@ -11,8 +11,8 @@ export type BarbarianPlayerGame = AddPlayerGame &
   Pick<Game, 'currentPlayers' | 'playerGovernments'>;
 
 export type BarbarianPlayerOptions = {
-  // The government the barbarians have for good, made afresh for the new player.
-  government: new () => Government;
+  // The government the barbarians have for good, made afresh for the new player. None for a rule set without governments.
+  government?: new () => Government;
   // The ids of `Added` rules held off while the player is added, such as the one that gives a new player its starting
   //  advances: the barbarians never have an advance, and `Player`'s `Added` rules run before its civilization is set,
   //  so `isBarbarian` can't tell them apart there. An id that isn't registered is passed over.
@@ -25,7 +25,7 @@ export type BarbarianPlayerOptions = {
  *
  * It claims `Barbarian` and `Attila` through `addPlayer`, which wants both in the registries and takes them out again,
  * so they are registered just for that: they are never offered to anyone else. `player:spawned` is emitted for the
- * host to give it its client. Its government is set to `government`, which the rule set keeps it in.
+ * host to give it its client. Its government is set to `government`, if there is one, which the rule set keeps it in.
  *
  * The spawn runs as a turn starts. When that turn's players are already queued, the new player joins the end of the
  * queue, so its first raiders move this turn; queued later, the queue already holds it.
@@ -33,7 +33,7 @@ export type BarbarianPlayerOptions = {
 export const barbarianPlayer = (
   game: BarbarianPlayerGame,
   world: World,
-  { government: GovernmentType, heldOff = [] }: BarbarianPlayerOptions
+  { government: GovernmentType, heldOff = [] }: BarbarianPlayerOptions = {}
 ): Player => {
   const existing = game.players
     .entries()
@@ -82,7 +82,9 @@ export const barbarianPlayer = (
     }
   }
 
-  game.playerGovernments.getByPlayer(player).set(new GovernmentType());
+  if (GovernmentType !== undefined) {
+    game.playerGovernments.getByPlayer(player).set(new GovernmentType());
+  }
 
   if (game.currentPlayers.length > 0 && !game.currentPlayers.includes(player)) {
     game.currentPlayers.register(player);
